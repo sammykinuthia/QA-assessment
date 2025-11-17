@@ -1,0 +1,210 @@
+{
+	"info": {
+		"_postman_id": "0a6e8b3b-06ed-4f83-89f8-8f903bded179",
+		"name": "Royotech store - ecommerce - qa assessment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28105610"
+	},
+	"item": [
+		{
+			"name": "success User Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login API Test Suite\", function () {",
+							"    ",
+							"    pm.test(\"Status code is 200\", function () {",
+							"        pm.response.to.have.status(200);",
+							"    });",
+							"",
+							"    let jsonData;",
+							"    try {",
+							"        jsonData = pm.response.json();",
+							"    } catch (e) {",
+							"        pm.expect(true, \"Response must be valid JSON\").to.be.false;",
+							"        return; ",
+							"    }",
+							"",
+							"    pm.test(\"Response body has a 'token' field\", function () {",
+							"        pm.expect(jsonData.token).to.be.a('string').and.to.have.lengthOf.at.least(10); ",
+							"    });",
+							"    ",
+							"",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\":\"kinuthiasamuel05@gmail.com\",\n    \"password\":\"sammwas17\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:5055/api/customer/login",
+					"host": [
+						"localhost"
+					],
+					"port": "5055",
+					"path": [
+						"api",
+						"customer",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Failed User Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Wrong Login Credentials API Test Suite\", function () {",
+							"    ",
+							"    pm.test(\"Status code is 401\", function () {",
+							"        pm.response.to.have.status(401);",
+							"    });",
+							"",
+							"    let jsonData;",
+							"    try {",
+							"        jsonData = pm.response.json();",
+							"    } catch (e) {",
+							"        pm.expect(true, \"Response must be valid JSON\").to.be.false;",
+							"        return; ",
+							"    }",
+							"",
+							"    pm.test(\"Response body has a 'message' field\", function () {",
+							"        pm.expect(jsonData.message).to.be.a('string').and.to.equal('Invalid user or password!');",
+							"    });",
+							"    ",
+							"",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\":\"kinuthiasamuel05@gmail.com\",\n    \"password\":\"sammwas1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://backend.royoltech.com/api/customer/login",
+					"protocol": "https",
+					"host": [
+						"backend",
+						"royoltech",
+						"com"
+					],
+					"path": [
+						"api",
+						"customer",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Products",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: Status code is 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Test: Response time is less than 3000ms",
+							"pm.test(\"Response time is less than 3000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+							"});",
+							"",
+							"// Test: Content-Type is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    pm.response.to.have.header(\"Content-Type\");",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+							"});",
+							"",
+							"// Test: Response body is a valid JSON array or object",
+							"pm.test(\"Response body is valid JSON\", function () {",
+							"    pm.expect(function () {",
+							"        pm.response.json();",
+							"    }).to.not.throw();",
+							"});",
+							"",
+							"// Test: Response body has expected structure (array of products or object with products array)",
+							"pm.test(\"Response body has expected structure\", function () {",
+							"    var data = pm.response.json();",
+							"    pm.expect(data).to.be.an(\"object\");",
+							"    if (typeof data === \"object\" && data !== null) {",
+							"        // If response is an object, check for 'products' array",
+							"        pm.expect(data).to.have.any.keys([\"products\"]);",
+							"        pm.expect(data.products).to.be.an(\"array\");",
+							"        if (data.products.length > 0) {",
+							"            pm.expect(data.products[0]).to.be.an(\"object\");",
+							"            pm.expect(data.products[0]).to.have.any.keys([\"_id\", \"title\", \"prices\"]);",
+							"        }",
+							"    }",
+							"});",
+							"",
+							"// Test: No error property in response (optional, adjust if API uses error field)",
+							"pm.test(\"Response does not contain error property\", function () {",
+							"    var data = pm.response.json();",
+							"    pm.expect(data).to.not.have.property(\"error\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://backend.royoltech.com/api/products",
+					"protocol": "https",
+					"host": [
+						"backend",
+						"royoltech",
+						"com"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}	
